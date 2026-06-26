@@ -6,6 +6,7 @@ import sys
 from morse_logic import text_to_morse
 from game_modes import LearningGame, QuizGame, TranslateGame
 from utils import print_morse_chart, get_user_choice, get_wpm_setting, show_progress
+from audio_handler import play_character_morse
 
 def main_menu():
     """
@@ -53,6 +54,10 @@ def learning_mode():
     
     print(f"\nStarting with {game.characters_learned} characters at {wpm} WPM")
     print("Characters available:", " ".join(game.get_available_characters()))
+    
+    # Small delay to ensure proper timing
+    import time
+    time.sleep(0.1)
     
     # Introduce the starting characters
     print("\nIntroducing starting characters:")
